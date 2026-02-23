@@ -85,8 +85,16 @@ func sendSingleWeekNotification(pairings yapper.Pairings, cfg *config.Config) er
 		return err
 	}
 
-	// yapClient.ConfigureForDirectMessage(targetUsername)
-	yapClient.ConfigureForChannel(cfg.TeamName, cfg.ChannelName)
+	switch cfg.ChannelType {
+	case "direct":
+		if err := yapClient.ConfigureForDirectMessage(cfg.ChannelName); err != nil {
+			return fmt.Errorf("failed to configure direct message: %w", err)
+		}
+	default:
+		if err := yapClient.ConfigureForChannel(cfg.TeamName, cfg.ChannelName); err != nil {
+			return fmt.Errorf("failed to configure channel: %w", err)
+		}
+	}
 
 	year, week := time.Now().ISOWeek()
 	introMsg := fmt.Sprintf("%d, week %d :partyparrot: One-on-one pairings :pika-wave:", year, week)

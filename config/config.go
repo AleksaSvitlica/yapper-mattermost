@@ -13,6 +13,7 @@ type Config struct {
 	ServerURL   string `json:"server_url"`
 	BotUsername string `json:"bot_username"`
 	Token       string `json:"token"`
+	ChannelType string `json:"channel_type"` // "" (default) or "direct"
 }
 
 // NewConfigFromFile reads the config from a JSON file and unmarshals into Config.
