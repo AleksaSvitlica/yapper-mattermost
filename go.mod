@@ -5,7 +5,7 @@ go 1.24.3
 toolchain go1.24.6
 
 require (
-	github.com/AleksaSvitlica/yapper v0.0.0-20250812124435-5b25ecdb4ffb
+	github.com/AleksaSvitlica/yapper v0.0.0-20260119203320-683e1b531b36
 	github.com/mattermost/mattermost/server/public v0.1.16
 )
 
